@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: kubernetes-lab
-          image: ghcr.io/wrenster/kubernetes-devops-lab:latest
+          image: ghcr.io/wrenster/kubernetes-devops-lab:4df524890612545b12fb5c4278fc3710b3032a4b
           imagePullPolicy: Always
           ports:
             - containerPort: 80
