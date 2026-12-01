@@ -21,6 +21,9 @@ spec:
         - name: kubernetes-lab
           image: ghcr.io/wrenster/kubernetes-devops-lab:4df524890612545b12fb5c4278fc3710b3032a4b
           imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: webapp-config
           ports:
             - containerPort: 80
           resources:
@@ -43,3 +46,11 @@ spec:
                   - /bin/sh
                   - -c
                   - sleep 10
+          volumeMounts:
+            - name: content-volume
+              mountPath: /usr/share/nginx/html/config
+              readOnly: true
+      volumes:
+        - name: content-volume
+          configMap:
+            name: webapp-content

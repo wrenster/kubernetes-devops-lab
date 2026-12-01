@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-content
+data:
+  config.html: |
+    <!DOCTYPE html>
+    <html>
+    <body>
+      <h1>Dynamic Configuration</h1>
+      <p>Environment: Production</p>
+      <p>Configuration Version: 2.0 (Booyah)</p>
+    </body>
+    </html>
